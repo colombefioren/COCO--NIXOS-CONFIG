@@ -151,6 +151,13 @@ in
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   networking.networkmanager.enable = true;
+  # iPhone USB tethering shows up as ethernet and would outrank wifi (metric 600).
+  # Keep it as a fallback only.
+  networking.networkmanager.settings.connection-iphone-tether = {
+    match-device = "driver:ipheth";
+    "ipv4.route-metric" = 700;
+    "ipv6.route-metric" = 700;
+  };
   networking.hostName = "dellillah";
 
   time.timeZone = "Indian/Antananarivo";
