@@ -151,6 +151,12 @@ in
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   networking.networkmanager.enable = true;
+  # RTL8852BE (rtw89) times out while connecting when power saving is on.
+  networking.networkmanager.wifi.powersave = false;
+  boot.extraModprobeConfig = ''
+    options rtw89_pci disable_aspm_l1=y disable_aspm_l1ss=y
+    options rtw89_core disable_ps_mode=y
+  '';
   # iPhone USB tethering shows up as ethernet and would outrank wifi (metric 600).
   # Keep it as a fallback only.
   networking.networkmanager.settings.connection-iphone-tether = {
