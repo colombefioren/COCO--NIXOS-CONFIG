@@ -745,6 +745,7 @@ in
     vscode
     mpvpaper
     mpv
+    vlc
 
     google-chrome
     firefox
