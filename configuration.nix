@@ -165,6 +165,8 @@ in
     "ipv6.route-metric" = 700;
   };
   networking.hostName = "dellillah";
+  # Expo Metro bundler: lets Expo Go on the phone load the dev app over LAN or hotspot.
+  networking.firewall.allowedTCPPorts = [ 8081 ];
 
   time.timeZone = "Indian/Antananarivo";
 
