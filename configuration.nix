@@ -143,7 +143,15 @@ in
 
   environment.sessionVariables.NIXOS_OZONE_WL = 1;
   services.getty.autologinUser = "cocofioren";
-  programs.nix-ld.enable = true;
+  # Prebuilt Godot games (e.g. Clover Cove) need X11, Wayland, GL and audio libs through nix-ld.
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      libx11 libxcursor libxinerama libxi libxrandr libxext libxrender libxfixes
+      libxkbcommon wayland libdecor libGL vulkan-loader alsa-lib libpulseaudio
+      dbus fontconfig udev
+    ];
+  };
   programs.zsh.enable = true;
   # Link fish's vendor_conf.d into user profiles so the zsh-parity fish config
   # from home.nix is loaded (programs.fish.enable would add this, but it's off).
