@@ -90,8 +90,12 @@ in
     git wget vim curl foot hyprpaper kitty waybar neovim nodejs-bin python3
     lua5_1 luarocks gcc gnumake unzip rofi hyprlock hypridle grim slurp
     wl-clipboard cliphist tree-sitter ripgrep lazygit gh opencode
+    uxplay
 
     awww
+
+    # .NET 10 (LTS): SDK bundles the runtime and ASP.NET Core.
+    dotnetCorePackages.sdk_10_0
 
     whatsapp-electron
 
@@ -142,6 +146,8 @@ in
   };
 
   environment.sessionVariables.NIXOS_OZONE_WL = 1;
+  environment.sessionVariables.DOTNET_ROOT = "${pkgs.dotnetCorePackages.sdk_10_0}/share/dotnet";
+  environment.sessionVariables.DOTNET_CLI_TELEMETRY_OPTOUT = 1;
   services.getty.autologinUser = "cocofioren";
   # Prebuilt Godot games (e.g. Clover Cove) need X11, Wayland, GL and audio libs through nix-ld.
   programs.nix-ld = {
@@ -174,7 +180,20 @@ in
   };
   networking.hostName = "dellillah";
   # Expo Metro bundler: lets Expo Go on the phone load the dev app over LAN or hotspot.
-  networking.firewall.allowedTCPPorts = [ 8081 ];
+  # 7000, 7001, 7100 (TCP) and 6000, 6001, 7011 (UDP): UxPlay AirPlay mirroring, run as `uxplay -p`.
+  networking.firewall.allowedTCPPorts = [ 8081 7000 7001 7100 ];
+  networking.firewall.allowedUDPPorts = [ 6000 6001 7011 ];
+
+  # Avahi announces the PC on the network so the iPhone lists it in Screen Mirroring.
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+    publish = {
+      enable = true;
+      userServices = true;
+    };
+  };
 
   time.timeZone = "Indian/Antananarivo";
 
