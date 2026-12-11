@@ -90,6 +90,7 @@ in
     git wget vim curl foot hyprpaper kitty waybar neovim nodejs-bin python3
     lua5_1 luarocks gcc gnumake unzip rofi hyprlock hypridle grim slurp
     wl-clipboard cliphist tree-sitter ripgrep lazygit gh opencode
+    uxplay
 
     awww
 
@@ -174,7 +175,20 @@ in
   };
   networking.hostName = "dellillah";
   # Expo Metro bundler: lets Expo Go on the phone load the dev app over LAN or hotspot.
-  networking.firewall.allowedTCPPorts = [ 8081 ];
+  # 7000, 7001, 7100 (TCP) and 6000, 6001, 7011 (UDP): UxPlay AirPlay mirroring, run as `uxplay -p`.
+  networking.firewall.allowedTCPPorts = [ 8081 7000 7001 7100 ];
+  networking.firewall.allowedUDPPorts = [ 6000 6001 7011 ];
+
+  # Avahi announces the PC on the network so the iPhone lists it in Screen Mirroring.
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+    publish = {
+      enable = true;
+      userServices = true;
+    };
+  };
 
   time.timeZone = "Indian/Antananarivo";
 
