@@ -94,6 +94,9 @@ in
 
     awww
 
+    # .NET 10 (LTS): SDK bundles the runtime and ASP.NET Core.
+    dotnetCorePackages.sdk_10_0
+
     whatsapp-electron
 
     adwaita-icon-theme
@@ -143,6 +146,8 @@ in
   };
 
   environment.sessionVariables.NIXOS_OZONE_WL = 1;
+  environment.sessionVariables.DOTNET_ROOT = "${pkgs.dotnetCorePackages.sdk_10_0}/share/dotnet";
+  environment.sessionVariables.DOTNET_CLI_TELEMETRY_OPTOUT = 1;
   services.getty.autologinUser = "cocofioren";
   # Prebuilt Godot games (e.g. Clover Cove) need X11, Wayland, GL and audio libs through nix-ld.
   programs.nix-ld = {
