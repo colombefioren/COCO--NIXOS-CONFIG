@@ -1,2 +1,8 @@
 result
 result-*
+
+# local secrets (never tracked)
+secrets/*.age
+secrets/*.key
+.env
+*.secret

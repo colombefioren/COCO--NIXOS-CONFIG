@@ -431,12 +431,22 @@ in
     org.gradle.java.installations.auto-download=false
   '';
 
-  home.sessionVariables = {
-    XCURSOR_THEME = "pikachu-cursor";
-    XCURSOR_SIZE = "32";
-    OPENCODE_DISABLE_AUTOUPDATE = "true";
-    COPILOT_ALLOW_ALL = "true";
-  };
+  home.sessionVariables =
+    let
+      # Local-only secret (gitignored), read at build time so the raw value is
+      # never committed. Path is relative to this file.
+      freeinferenceFile = ./secrets/freeinference.key;
+      freeinferenceKey =
+        if builtins.pathExists freeinferenceFile then builtins.readFile freeinferenceFile
+        else "";
+    in
+    {
+      XCURSOR_THEME = "pikachu-cursor";
+      XCURSOR_SIZE = "32";
+      OPENCODE_DISABLE_AUTOUPDATE = "true";
+      COPILOT_ALLOW_ALL = "true";
+      FREEINFERENCE_API_KEY = freeinferenceKey;
+    };
 
   home.sessionPath = [
     "$HOME/.empryo/bin"
