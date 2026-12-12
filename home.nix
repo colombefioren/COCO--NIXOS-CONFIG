@@ -604,9 +604,15 @@ in
     enable = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
+    autocd = true;
 
     initContent = ''
       export PATH="$HOME/.local/bin:$PATH"
+
+      # typing a bare directory name (HACK, ..) cds there from anywhere, and tab
+      # completes it case-insensitively (h<tab> -> HACK)
+      cdpath=(. $HOME)
+      zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
       export NVM_DIR="$HOME/.nvm"
       [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -627,7 +633,7 @@ in
 
     shellAliases = {
       btw = "echo i use hyprland btw";
-      ls = "eza --icons";
+      ls = "eza --icons=auto";
       cat = "bat";
       nclean = "sudo nix-env -p /nix/var/nix/profiles/system --delete-generations old && sudo nix-collect-garbage -d && sudo nixos-rebuild switch --flake /etc/nixos#dellillah";
       nrs = "sudo nixos-rebuild switch --flake /etc/nixos#dellillah";
