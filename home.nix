@@ -431,22 +431,12 @@ in
     org.gradle.java.installations.auto-download=false
   '';
 
-  home.sessionVariables =
-    let
-      # Local-only secret (gitignored), read at build time so the raw value is
-      # never committed. Path is relative to this file.
-      freeinferenceFile = ./secrets/freeinference.key;
-      freeinferenceKey =
-        if builtins.pathExists freeinferenceFile then builtins.readFile freeinferenceFile
-        else "";
-    in
-    {
-      XCURSOR_THEME = "pikachu-cursor";
-      XCURSOR_SIZE = "32";
-      OPENCODE_DISABLE_AUTOUPDATE = "true";
-      COPILOT_ALLOW_ALL = "true";
-      FREEINFERENCE_API_KEY = freeinferenceKey;
-    };
+  home.sessionVariables = {
+    XCURSOR_THEME = "pikachu-cursor";
+    XCURSOR_SIZE = "32";
+    OPENCODE_DISABLE_AUTOUPDATE = "true";
+    COPILOT_ALLOW_ALL = "true";
+  };
 
   home.sessionPath = [
     "$HOME/.empryo/bin"
@@ -618,6 +608,13 @@ in
 
     initContent = ''
       export PATH="$HOME/.local/bin:$PATH"
+
+      # Local-only API key (kept in /etc/nixos/secrets, never committed). Read at
+      # shell startup so changes apply without a rebuild, and so the raw value
+      # never ends up in git.
+      if [ -f /etc/nixos/secrets/freeinference.key ]; then
+        export FREEINFERENCE_API_KEY="$(cat /etc/nixos/secrets/freeinference.key 2>/dev/null)"
+      fi
 
       # typing a bare directory name (HACK, ..) cds there from anywhere, and tab
       # completes it case-insensitively (h<tab> -> HACK)
