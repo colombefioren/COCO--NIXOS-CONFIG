@@ -307,10 +307,23 @@ in
   hardware.graphics.enable = true;
 
   services.geoclue2.enable = true;
+  # Local dev only: the server listens on localhost, so the weak password is not reachable from the network.
   services.postgresql = {
-  enable = true;
-  package = pkgs.postgresql_18;
+    enable = true;
+    package = pkgs.postgresql_18;
+    ensureDatabases = [ "cocofioren" ];
+    ensureUsers = [
+      {
+        name = "cocofioren";
+        ensureDBOwnership = true;
+        ensureClauses.superuser = true;
+      }
+    ];
   };
+  systemd.services.postgresql-setup.postStart = ''
+    psql -c "ALTER USER postgres PASSWORD '1234'"
+    psql -c "ALTER USER cocofioren PASSWORD '1234'"
+  '';
 
   services.mysql = {
     enable = true;
