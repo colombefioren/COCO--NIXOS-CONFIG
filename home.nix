@@ -643,6 +643,8 @@ in
       ls = "eza --icons=auto";
       cat = "bat";
       nclean = "sudo nix-env -p /nix/var/nix/profiles/system --delete-generations old && sudo nix-collect-garbage -d && sudo nixos-rebuild switch --flake /etc/nixos#dellillah";
+      startpos = "sudo systemctl start postgresql.target";
+      stoppos = "sudo systemctl stop postgresql.service";
       nrs = "sudo nixos-rebuild switch --flake /etc/nixos#dellillah";
       nbuild = "sudo nixos-rebuild dry-build --flake /etc/nixos#dellillah";
       nupdate = "cd /etc/nixos && sudo nix flake update && sudo nixos-rebuild switch --flake /etc/nixos#dellillah && git add flake.lock && git commit -m 'chore: update flake.lock' && git push";
