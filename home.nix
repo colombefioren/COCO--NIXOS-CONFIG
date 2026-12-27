@@ -757,6 +757,7 @@ in
     wtype
 
     brave
+    notion-electron
     vscode
     mpvpaper
     mpv
