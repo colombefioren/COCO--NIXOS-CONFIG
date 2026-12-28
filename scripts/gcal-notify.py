@@ -59,7 +59,8 @@ def due_events(calendar, now):
                 continue
             when = "all day today"
         # Anyone can send an invite, and the popup renders markup.
-        location = html.escape(str(event.get("LOCATION", "")), quote=False)
+        # notify-send decodes backslash sequences in the body, so double them too.
+        location = html.escape(str(event.get("LOCATION", "")), quote=False).replace("\\", "\\\\")
         body = f"{when}\n{location}" if location else when
         key = f"{event.get('UID', '')}|{start.isoformat()}"
         # The title switches to rich text if it looks like a tag, so drop "<".
