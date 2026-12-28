@@ -133,6 +133,7 @@ in
     hl.bind(mainMod .. "+E", hl.dsp.exec_cmd("nautilus"), { description = "Files: Nautilus" })
     hl.bind(mainMod .. "+Y", hl.dsp.exec_cmd("kitty -1 fish -c yazi"), { description = "Files: Yazi" })
     hl.bind(mainMod .. "+B", hl.dsp.exec_cmd("brave"))
+    hl.bind(mainMod .. "+ALT+C", hl.dsp.exec_cmd("brave --app=https://copilot.microsoft.com"), { description = "Microsoft Copilot" })
     hl.unbind(mainMod .. "+W")
     hl.bind(mainMod .. "+W", hl.dsp.exec_cmd("brave"))
     hl.bind(mainMod .. "+SHIFT+1", hl.dsp.window.move({ workspace = "1", follow = true }))
