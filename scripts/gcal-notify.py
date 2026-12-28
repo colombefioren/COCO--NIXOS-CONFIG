@@ -24,6 +24,8 @@ LEAD = dt.timedelta(minutes=int(os.environ.get("GCAL_LEAD_MINUTES", "10")))
 # Still announce an event that began while the machine was asleep or offline.
 GRACE = dt.timedelta(minutes=5)
 REFRESH_SECONDS = 5 * 60
+# All-day events (birthdays, holidays) are announced from this hour, not at midnight.
+ALL_DAY_HOUR = 9
 
 
 def load_calendar(url):
@@ -55,7 +57,7 @@ def due_events(calendar, now):
                 continue
             when = f"at {start:%H:%M}"
         else:
-            if start != now.date():
+            if start != now.date() or now.hour < ALL_DAY_HOUR:
                 continue
             when = "all day today"
         # Anyone can send an invite, and the popup renders markup.
