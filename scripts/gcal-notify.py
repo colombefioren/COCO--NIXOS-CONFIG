@@ -6,6 +6,7 @@ Meant to run once a minute from a systemd user timer.
 
 import datetime as dt
 import hashlib
+import html
 import json
 import os
 import pathlib
@@ -57,10 +58,13 @@ def due_events(calendar, now):
             if start != now.date():
                 continue
             when = "all day today"
-        location = str(event.get("LOCATION", ""))
+        # Anyone can send an invite, and the popup renders markup.
+        location = html.escape(str(event.get("LOCATION", "")), quote=False)
         body = f"{when}\n{location}" if location else when
         key = f"{event.get('UID', '')}|{start.isoformat()}"
-        yield key, str(event.get("SUMMARY", "(no title)")), body
+        # The title switches to rich text if it looks like a tag, so drop "<".
+        title = str(event.get("SUMMARY", "(no title)")).replace("<", "\u2039")
+        yield key, title, body
 
 
 def main():
