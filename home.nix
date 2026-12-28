@@ -813,6 +813,15 @@ in
     papirus-icon-theme
   ];
 
+  # Microsoft ships no Linux client for Copilot, so run the web app in its own Brave window
+  xdg.desktopEntries.microsoft-copilot = {
+    name = "Microsoft Copilot";
+    genericName = "AI Assistant";
+    exec = "brave --app=https://copilot.microsoft.com";
+    icon = "brave-browser";
+    categories = [ "Network" ];
+  };
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
