@@ -65,6 +65,11 @@ let
     end
   '';
 
+  gcalNotifyPython = pkgs.python3.withPackages (ps: [
+    ps.icalendar
+    ps.recurring-ical-events
+  ]);
+
   # JDKs Gradle may pick for toolchains; add a version here to make it discoverable
   gradleJdks = [
     pkgs.jdk17
@@ -299,6 +304,30 @@ in
     Install = {
       WantedBy = [ "default.target" ];
     };
+  };
+
+  # Popup before each Google Calendar event. Put the calendar's "Secret address
+  # in iCal format" in /etc/nixos/secrets/gcal-ics.url (gitignored), one per line.
+  systemd.user.services.gcal-notify = {
+    Unit.Description = "Announce upcoming Google Calendar events";
+    Service = {
+      Type = "oneshot";
+      Environment = [
+        "PATH=${lib.makeBinPath [ pkgs.libnotify ]}"
+        "GCAL_LEAD_MINUTES=10"
+      ];
+      ExecStart = "${gcalNotifyPython}/bin/python ${./scripts/gcal-notify.py}";
+    };
+  };
+
+  systemd.user.timers.gcal-notify = {
+    Unit.Description = "Check for upcoming Google Calendar events every minute";
+    Timer = {
+      OnStartupSec = "30s";
+      OnCalendar = "minutely";
+      AccuracySec = "5s";
+    };
+    Install.WantedBy = [ "timers.target" ];
   };
 
   # fish is enabled by illogical-flake's dotfiles module; that makes

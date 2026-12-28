@@ -4,5 +4,6 @@ result-*
 # local secrets (never tracked)
 secrets/*.age
 secrets/*.key
+secrets/*.url
 .env
 *.secret
